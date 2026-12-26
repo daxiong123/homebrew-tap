@@ -7,13 +7,17 @@ cask "cloudstorage" do
   desc "Native object storage manager for Qiniu Kodo, Aliyun OSS and Tencent COS"
   homepage "https://github.com/daxiong123/object-storage-manager"
 
+  deprecate! date: "2026-12-26", because: "was renamed to Stratum; run `brew install --cask daxiong123/tap/stratum`", replacement_cask: "daxiong123/tap/stratum"
+
   depends_on arch: :arm64
   depends_on macos: :sonoma
 
   app "CloudStorage.app"
 
   caveats <<~EOS
-    This release is ad-hoc signed and not notarized by Apple. If macOS blocks
-    the first launch, allow CloudStorage in System Settings > Privacy & Security.
+    CloudStorage has been renamed to Stratum.
+    Please migrate by running:
+      brew uninstall --cask cloudstorage
+      brew install --cask daxiong123/tap/stratum
   EOS
 end
